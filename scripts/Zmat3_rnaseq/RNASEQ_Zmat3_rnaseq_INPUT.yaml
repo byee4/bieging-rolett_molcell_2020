@@ -1,0 +1,66 @@
+#!/usr/bin/env RNASEQ_pairedend
+
+### RNASEQ_singleend ###
+### wf_rnaseqscatter_se.cwl ###
+
+species: mm10
+
+speciesChromSizes:
+  class: File
+  path: /projects/ps-yeolab3/bay001/annotations/mm10/mm10.chrom.sizes
+
+speciesGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab3/bay001/annotations/mm10/star_2_4_0i_gencode15_sjdb/
+
+repeatElementGenomeDir:
+  class: Directory
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.2/examples/inputs/STAR_fixed
+
+b_adapters:
+  class: File
+  path: /projects/ps-yeolab4/software/rnaseq/0.0.2/examples/inputs/adapters.fasta
+
+reads:
+  - name: KB1
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB1-CGATGT_S1_L001_R1_001.fastq.gz
+    read2:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB1-CGATGT_S1_L001_R2_001.fastq.gz
+  - name: KB2
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB2-TGACCA_S2_L001_R1_001.fastq.gz
+    read2:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB2-TGACCA_S2_L001_R2_001.fastq.gz
+  - name: KB4
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB4-GCCAAT_S4_L001_R1_001.fastq.gz
+    read2:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB4-GCCAAT_S4_L001_R2_001.fastq.gz
+  - name: KB5
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB5-CAGATC_S5_L001_R1_001.fastq.gz
+    read2:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB5-CAGATC_S5_L001_R2_001.fastq.gz
+  - name: KB6
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB6-CTTGTA_S6_L001_R1_001.fastq.gz
+    read2:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB6-CTTGTA_S6_L001_R2_001.fastq.gz
+  - name: KB7
+    read1:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB7-AGTCAA_S7_L001_R1_001.fastq.gz
+    read2:
+      class: File
+      path: /projects/ps-yeolab4/seqdata/20190227_kathryn_laura_zmat3_rnaseq/KB7-AGTCAA_S7_L001_R2_001.fastq.gz
