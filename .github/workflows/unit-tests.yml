@@ -1,0 +1,18 @@
+name: Offline junction unit tests
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest coverage pandas pybedtools
+      - run: python -m coverage run --source=scripts/07_subset_jxc,scripts/14_rbp-maps_with_controls -m pytest -q tests
+      - run: python -m coverage report
